@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jay TV – a kid-safe YouTube player for Android TV</title>
+<meta name="description" content="Jay TV plays only the YouTube channels, songs and scenes you choose. No search, no Shorts, no recommendations. Free and open source for Android TV.">
+<link rel="canonical" href="https://barigalasunil.github.io/Jay-YT-TV/">
+<link rel="icon" type="image/png" href="assets/logo/jay-tv-logo-512.png">
+<link rel="apple-touch-icon" href="assets/logo/jay-tv-logo-512.png">
+<meta name="theme-color" content="#0B1F3A">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jay TV">
+<meta property="og:title" content="Jay TV – a kid-safe YouTube player for Android TV">
+<meta property="og:description" content="Only the channels, songs and scenes you choose. No search, no Shorts, no recommendations. Free and open source.">
+<meta property="og:url" content="https://barigalasunil.github.io/Jay-YT-TV/">
+<meta property="og:image" content="https://barigalasunil.github.io/Jay-YT-TV/assets/social/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jay TV logo with the text: a kid-safe YouTube player for Android TV">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jay TV – a kid-safe YouTube player for Android TV">
+<meta name="twitter:description" content="Only the channels, songs and scenes you choose. No search, no Shorts, no recommendations.">
+<meta name="twitter:image" content="https://barigalasunil.github.io/Jay-YT-TV/assets/social/og-image.png">
+<meta name="twitter:image:alt" content="Jay TV logo with the text: a kid-safe YouTube player for Android TV">
+
+<style>
+:root{--navy:#0B1F3A;--navy2:#12306B;--sky:#38BDF8;--skyl:#7DD3FC;--yellow:#FFD21F;--bg:#06101F;--card:#0F2747;--text:#EAF4FF;--muted:#9DB7D6;--line:rgba(125,211,252,.18)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--skyl)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:5;background:rgba(6,16,31,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:#fff;text-decoration:none}
+.brand img{width:34px;height:34px}
+.brand b{color:var(--yellow)}
+nav a{margin-left:18px;text-decoration:none;font-size:14px;color:var(--muted)}
+nav a:hover{color:#fff}
+.hero{padding:56px 0 40px;background:radial-gradient(900px 400px at 20% 0,#12306B 0,transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.1;margin:0 0 14px}
+h1 em{font-style:normal;color:var(--yellow)}
+.lead{font-size:18px;color:var(--muted);margin:0 0 22px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.pill{background:var(--yellow);color:var(--navy);font-weight:700;border-radius:999px;padding:6px 14px;font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 22px;border-radius:12px;font-weight:700;text-decoration:none}
+.btn.p{background:var(--yellow);color:var(--navy)}
+.btn.s{border:1px solid var(--line);color:#fff;background:rgba(255,255,255,.04)}
+.btn:hover{transform:translateY(-1px)}
+.hero img.l{width:100%;max-width:340px;justify-self:center}
+section{padding:44px 0}
+h2{font-size:28px;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.ic{font-size:26px;margin-bottom:6px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;padding:0;list-style:none}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px 20px 64px;position:relative;color:var(--muted)}
+.steps li::before{content:counter(s);position:absolute;left:18px;top:18px;width:34px;height:34px;border-radius:50%;background:var(--sky);color:var(--navy);font-weight:800;display:grid;place-items:center}
+.steps li b{color:#fff;display:block}
+.warn{background:linear-gradient(135deg,#12306B,#0F2747);border:1px solid var(--yellow);border-radius:16px;padding:20px;font-size:17px}
+.warn small{display:block;color:var(--muted);margin-top:6px}
+.count{font-size:15px;color:var(--muted)}
+code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px;font-size:90%}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero img.l{max-width:220px;order:-1}nav a:not(.keep){display:none}}
+
+/* CSS-only loading screen: no JavaScript needed, fades out by itself */
+#loader{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:var(--bg);animation:out .5s ease 1.5s forwards;pointer-events:none}
+#loader img{width:min(260px,60vw)}
+@keyframes out{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#loader{animation-duration:.01s;animation-delay:.2s}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true"><img src="assets/logo/jay-tv-loader.svg" alt=""></div>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><img src="assets/logo/jay-tv-logo-512.png" alt="">Jay <b>TV</b></a>
+  <nav><a href="#features">Features</a><a href="#how">How it works</a><a href="#adults">Adults too</a><a class="keep" href="https://github.com/barigalasunil/Jay-YT-TV">GitHub</a></nav>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Only what <em>you</em> choose.<br>Nothing else.</h1>
+    <p class="lead">Jay TV is a kid-safe YouTube player for Android TV. It shows the channels, songs and scenes on your list &mdash; and nothing more.</p>
+    <div class="pills"><span class="pill">No search</span><span class="pill">No Shorts</span><span class="pill">No recommendations</span></div>
+    <div class="btns">
+      <a class="btn p" href="https://github.com/barigalasunil/Jay-YT-TV/releases/latest">Download the APK</a>
+      <a class="btn s" href="https://github.com/barigalasunil/Jay-YT-TV">View on GitHub</a>
+    </div>
+  </div>
+  <img class="l" src="assets/logo/jay-tv-logo-1024.png" alt="Jay TV logo">
+</div></div>
+
+<section id="features"><div class="wrap">
+  <h2>Built for calm screen time</h2>
+  <p class="sub">The usual YouTube rabbit holes are simply not there.</p>
+  <div class="grid">
+    <div class="card"><div class="ic">📋</div><h3>An allow-list</h3><p>Only videos from the channels, songs and scenes in <code>channels.json</code> can appear or play.</p></div>
+    <div class="card"><div class="ic">🚫</div><h3>No search</h3><p>There is no search box, so there is nothing to type into.</p></div>
+    <div class="card"><div class="ic">🩳</div><h3>No Shorts</h3><p>Shorts are hidden and blocked. Jay TV relies on YouTube's own flags for this, so report any that slip through.</p></div>
+    <div class="card"><div class="ic">🔄</div><h3>Update from anywhere</h3><p>Edit your list on GitHub; the TV picks it up the next time the app starts. No rebuild needed.</p></div>
+    <div class="card"><div class="ic">🎵</div><h3>Songs &amp; Scenes</h3><p>Separate sections for single videos, so favourite songs and cartoon scenes are one click away.</p></div>
+    <div class="card"><div class="ic">🔓</div><h3>Free &amp; open source</h3><p>Built on SmartTube (MIT licence). Fork it and make your own list.</p></div>
+  </div>
+  <p class="count" id="count"></p>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <p class="sub">Four steps, and the last one is automatic.</p>
+  <ol class="steps">
+    <li><b>Install</b>Download <code>Jay-TV.apk</code> from Releases and install it on your Android TV.</li>
+    <li><b>Add links</b>Paste YouTube links into <code>links.txt</code> or use the Run-workflow form on GitHub.</li>
+    <li><b>Automation</b>A GitHub Action turns the links into IDs and merges them into <code>channels.json</code>.</li>
+    <li><b>Watch</b>Open Jay TV. The new items are on the TV.</li>
+  </ol>
+</div></section>
+
+<section id="adults"><div class="wrap">
+  <div class="warn"><b>Not only for kids.</b> If you follow a handful of YouTube channels and want to watch them and nothing else, Jay TV works for you too.
+  <small>Think study channels, a favourite podcast, cooking, fitness or devotional music.</small></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Suggest a channel</h2>
+  <p class="sub">Know a great, genuinely kid-friendly channel? Tell us and it may land in the shared list.</p>
+  <div class="btns"><a class="btn s" href="https://github.com/barigalasunil/Jay-YT-TV/issues/new/choose">Suggest content</a>
+  <a class="btn s" href="https://github.com/barigalasunil/Jay-YT-TV#readme">Read the full README</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  Jay TV is an independent open-source project and is not affiliated with YouTube or Google. Built on <a href="https://github.com/yuliskov/SmartTube">SmartTube</a> by yuliskov (MIT licence).
+</div></footer>
+
+<script>
+// Optional enhancement: show how many items are on the shared list.
+fetch("https://raw.githubusercontent.com/barigalasunil/Jay-YT-TV/HEAD/channels.json",{cache:"no-store"})
+ .then(function(r){return r.ok?r.json():Promise.reject()})
+ .then(function(d){
+   var rows=Array.isArray(d)?d:(d.channels||d.items||[]);
+   if(rows.length){document.getElementById("count").textContent="Right now the list has "+rows.length+" items. See the table in the README for the full list."}
+ }).catch(function(){});
+</script>
+</body>
+</html>

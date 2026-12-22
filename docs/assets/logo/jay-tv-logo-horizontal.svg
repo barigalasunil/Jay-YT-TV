@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1087" height="512" viewBox="0 0 1087 512" role="img" ><title>Jay TV</title><defs>
+    <linearGradient id="hbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12306B"/><stop offset="1" stop-color="#0B1F3A"/>
+    </linearGradient>
+    <radialGradient id="hhalo" cx="0.22" cy="0.12" r="0.75">
+      <stop offset="0" stop-color="#38BDF8" stop-opacity="0.45"/><stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hscr" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7DD3FC"/><stop offset="1" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <clipPath id="hclip"><rect width="512" height="512" rx="116"/></clipPath>
+    <clipPath id="hscrclip"><rect x="124" y="204" width="264" height="178" rx="34"/></clipPath></defs><g><g clip-path="url(#hclip)"><rect width="512" height="512" fill="url(#hbg)"/><rect width="512" height="512" fill="url(#hhalo)"/></g><rect x="2.5" y="2.5" width="507" height="507" rx="113.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="5"/>
+    <g class="">
+      <g class=""><path d="M256 176 L192 96" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round" fill="none"/>
+        <circle cx="190" cy="92" r="17" fill="#FFD21F"/></g>
+      <g class=""><path d="M256 176 L320 96" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round" fill="none"/>
+        <circle cx="322" cy="92" r="17" fill="#FFD21F"/></g>
+      <rect x="150" y="394" width="46" height="30" rx="12" fill="#BAE6FD"/>
+      <rect x="316" y="394" width="46" height="30" rx="12" fill="#BAE6FD"/>
+      <rect x="96" y="172" width="320" height="236" rx="56" fill="#FFFFFF"/>
+      <rect x="124" y="204" width="264" height="178" rx="34" fill="url(#hscr)"/>
+      <g clip-path="url(#hscrclip)">
+        <ellipse cx="190" cy="232" rx="120" ry="52" fill="#FFFFFF" class="" opacity="0.2"/>
+      </g>
+      <g class="">
+        <path d="M236 250 L236 336 L312 293 Z" fill="#FFD21F" stroke="#FFD21F" stroke-width="22" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <g class=""><path class="" d="M426,70 Q431.72,90.28 452,96 Q431.72,101.72 426,122 Q420.28,101.72 400,96 Q420.28,90.28 426,70Z" fill="#FFD21F"/></g>
+    <g class=""><path class="" d="M84,403 Q87.74,416.26 101,420 Q87.74,423.74 84,437 Q80.26,423.74 67,420 Q80.26,416.26 84,403Z" fill="#FFD21F"/></g></g><g transform="translate(552 324.4)"><path d="M1.71 -17.1Q1.71 -22.61 4.94 -29.93Q8.17 -37.24 11.97 -39.9Q19.19 -34.58 26.6 -34.58L32.49 -35.53Q42.75 -38.57 43.13 -51.87V-100.32H27.93Q24.7 -100.32 23.37 -108.49Q22.8 -112.48 22.8 -116.66Q22.8 -120.84 23.37 -124.83Q24.7 -133 27.93 -133H73.15Q76.95 -133 78.85 -130.81Q80.75 -128.63 80.75 -125.59V-35.91Q80.75 -17.29 68.31 -7.6Q55.86 2.09 38.48 2.09Q21.09 2.09 11.4 -3.04Q1.71 -8.17 1.71 -17.1ZM108.3 -68.97Q102.98 -78.47 102.98 -84.45Q102.98 -90.44 106.21 -92.15Q117.04 -96.9 135.95 -96.9Q154.85 -96.9 162.64 -88.06Q170.43 -79.23 170.43 -61.94V-31.92H176.89Q180.12 -31.92 181.93 -28.12Q183.73 -24.32 183.73 -17.67Q183.73 -11.02 180.41 -4.56Q177.08 1.9 171.38 1.9Q161.12 1.9 154.85 -3.61Q152 -5.89 150.48 -9.12Q141.74 1.9 123.31 1.9Q109.44 1.9 99.94 -7.98Q90.44 -17.86 90.44 -31.35Q90.44 -62.32 127.49 -62.32H137.94V-64.22Q137.94 -69.16 136.32 -70.59Q134.71 -72.01 128.82 -72.01Q121.6 -72.01 108.3 -68.97ZM123.5 -34.01Q123.5 -29.83 125.78 -27.65Q128.06 -25.46 131.57 -25.46Q135.09 -25.46 137.94 -28.31V-42.94H132.62Q123.5 -42.94 123.5 -34.01ZM187.91 -94.05Q187.91 -96.14 205.3 -96.14Q222.68 -96.14 223.25 -94.24L236.93 -49.4L250.04 -94.62Q250.8 -96.14 261.82 -96.14Q287.09 -96.14 285.95 -93.67L241.3 33.44Q241.11 34.58 230.94 34.58Q220.78 34.58 212.04 33.91Q203.3 33.25 203.68 32.3L220.21 -7.6Z" fill="#FFFFFF" /><path d="M380.73 -3.04Q380.73 0.76 361.92 0.76Q343.11 0.76 343.11 -3.04V-98.42H320.31Q317.08 -98.42 315.75 -107.16Q315.18 -111.34 315.18 -115.71Q315.18 -120.08 315.75 -124.26Q317.08 -133 320.31 -133H402.96Q406.19 -133 407.52 -124.26Q408.09 -120.08 408.09 -115.71Q408.09 -111.34 407.52 -107.16Q406.19 -98.42 402.96 -98.42H380.73ZM411.51 -130.53Q411.51 -131.48 419.77 -132.33Q428.04 -133.19 433.36 -133.19Q454.45 -133.19 455.4 -127.68L471.74 -44.08L487.13 -127.68Q488.27 -133.19 510.69 -133.19Q516.2 -133.19 524.56 -132.43Q532.92 -131.67 532.92 -130.72L499.29 -4.94Q498.53 -1.9 488.08 -0.95Q471.93 0.76 458.73 -0.29Q445.52 -1.33 444.76 -3.99Z" fill="#FFD21F" /></g></svg>

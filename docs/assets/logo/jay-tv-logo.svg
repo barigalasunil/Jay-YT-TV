@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" ><title>Jay TV logo</title><defs>
+    <linearGradient id="lbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12306B"/><stop offset="1" stop-color="#0B1F3A"/>
+    </linearGradient>
+    <radialGradient id="lhalo" cx="0.22" cy="0.12" r="0.75">
+      <stop offset="0" stop-color="#38BDF8" stop-opacity="0.45"/><stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lscr" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7DD3FC"/><stop offset="1" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <clipPath id="lclip"><rect width="512" height="512" rx="116"/></clipPath>
+    <clipPath id="lscrclip"><rect x="124" y="204" width="264" height="178" rx="34"/></clipPath></defs><g clip-path="url(#lclip)"><rect width="512" height="512" fill="url(#lbg)"/><rect width="512" height="512" fill="url(#lhalo)"/></g><rect x="2.5" y="2.5" width="507" height="507" rx="113.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="5"/>
+    <g class="">
+      <g class=""><path d="M256 176 L192 96" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round" fill="none"/>
+        <circle cx="190" cy="92" r="17" fill="#FFD21F"/></g>
+      <g class=""><path d="M256 176 L320 96" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round" fill="none"/>
+        <circle cx="322" cy="92" r="17" fill="#FFD21F"/></g>
+      <rect x="150" y="394" width="46" height="30" rx="12" fill="#BAE6FD"/>
+      <rect x="316" y="394" width="46" height="30" rx="12" fill="#BAE6FD"/>
+      <rect x="96" y="172" width="320" height="236" rx="56" fill="#FFFFFF"/>
+      <rect x="124" y="204" width="264" height="178" rx="34" fill="url(#lscr)"/>
+      <g clip-path="url(#lscrclip)">
+        <ellipse cx="190" cy="232" rx="120" ry="52" fill="#FFFFFF" class="" opacity="0.2"/>
+      </g>
+      <g class="">
+        <path d="M236 250 L236 336 L312 293 Z" fill="#FFD21F" stroke="#FFD21F" stroke-width="22" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <g class=""><path class="" d="M426,70 Q431.72,90.28 452,96 Q431.72,101.72 426,122 Q420.28,101.72 400,96 Q420.28,90.28 426,70Z" fill="#FFD21F"/></g>
+    <g class=""><path class="" d="M84,403 Q87.74,416.26 101,420 Q87.74,423.74 84,437 Q80.26,423.74 67,420 Q80.26,416.26 84,403Z" fill="#FFD21F"/></g></svg>

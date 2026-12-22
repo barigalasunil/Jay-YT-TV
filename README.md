@@ -1,265 +1,184 @@
 <div align="center">
 
-# 📺 Jay TV
+<img src="docs/assets/hero.svg" alt="Jay TV: only what you choose" width="100%">
 
-**A kid-safe YouTube player for Android TV.**
-Only the channels, songs and scenes *you* pick. No search. No recommendations. No rabbit holes.
+<br>
 
-[![Build](https://img.shields.io/badge/build-GitHub%20Actions-2ea44f?logo=githubactions&logoColor=white)](../../actions)
-[![Platform](https://img.shields.io/badge/platform-Android%20TV-3DDC84?logo=android&logoColor=white)](#-requirements)
-[![Based on](https://img.shields.io/badge/based%20on-SmartTube-red)](https://github.com/yuliskov/SmartTube)
-[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Download APK](https://img.shields.io/badge/Download-Jay--TV.apk-FFD21F?style=for-the-badge&logo=android&logoColor=0B1F3A)](https://github.com/barigalasunil/Jay-YT-TV/releases/latest)
+[![Website](https://img.shields.io/badge/Website-Jay%20TV-38BDF8?style=for-the-badge&logoColor=white)](https://barigalasunil.github.io/Jay-YT-TV/)
+[![Suggest content](https://img.shields.io/badge/Suggest-a%20channel-0B1F3A?style=for-the-badge)](https://github.com/barigalasunil/Jay-YT-TV/issues/new/choose)
+
+![Platform](https://img.shields.io/badge/platform-Android%20TV-3DDC84?logo=android&logoColor=white)
+![Built on SmartTube](https://img.shields.io/badge/built%20on-SmartTube-red)
+![License](https://img.shields.io/badge/license-MIT-blue)
 
 </div>
 
----
-
-## 🙏 Credits
-
-Jay TV is a modified version of **[SmartTube](https://github.com/yuliskov/SmartTube)** by **[yuliskov](https://github.com/yuliskov)** and its contributors.
-All the hard work of talking to YouTube and playing video on Android TV is theirs, so please support the original project.
-SmartTube is released under the MIT License; its license and copyright notice are kept in [LICENSE](LICENSE).
-This project is not affiliated with or endorsed by SmartTube's author or by YouTube.
+> ### 🚫 **SHORTS ARE NOT SHOWN ANYWHERE IN THIS APP.**
+> **No Shorts shelf, no Shorts channel tab, and Shorts links are refused.** Jay TV hides and blocks Shorts using YouTube's own flags. If you ever see one slip through, please [open an issue](https://github.com/barigalasunil/Jay-YT-TV/issues/new/choose) so it can be fixed.
 
 ---
 
-## ✨ What it does
+## ✨ What is Jay TV?
 
-| | |
-|---|---|
-| 🔒 **Locked down** | No search (text or voice), no Home / Trending / Subscriptions, no related videos, no autoplay into random videos |
-| 🎵 **Songs** | A row of single videos you chose. They play one after another and loop |
-| 🎬 **Scenes** | A second row of single videos, same idea, kept separate from songs |
-| 📡 **Channels** | One sidebar entry per allowed channel, showing its uploads |
-| 🛡️ **Double-checked** | A video plays only if its channel or video ID is on your list. It is checked again once YouTube reports the real channel |
-| ☁️ **Edit from your phone** | Change the lists on github.com (or with a Run-workflow form). The TV reads them at every app start. **No rebuild** |
-| 🔄 **Self-updating** | Code / name / icon changes build a signed APK on GitHub; the TV offers the update when it opens |
-| 🎨 **Your look** | Own name, icon and TV banner (a bright JAY set is included) |
+**Jay TV** is a locked-down YouTube player for **Android TV**. It shows **only** the channels, songs and scenes that *you* put on a list, and nothing else.
 
----
+- 🔎 **No search.** There is nothing to type into.
+- 🩳 **No Shorts.** Hidden and blocked.
+- 🎯 **No recommendations.** There is no rabbit hole to fall into.
+- 🔄 **Edit the list from anywhere.** Change one file on GitHub and the TV picks it up the next time the app starts. No rebuild, no cable.
+
+It started as a way to give a child YouTube without the parts of YouTube that are a problem, because the official kids app is no longer good enough. It is also useful for adults (see [Not only for kids](#-not-only-for-kids)).
 
 ## 🧭 How it works
 
 ```mermaid
 flowchart LR
-    A["✏️ You edit<br/>links.txt / channels.json<br/>(phone or PC)"] --> B["⚙️ GitHub Action<br/>looks up IDs & titles"]
-    B --> C[("📄 channels.json<br/>in this repo")]
-    C -- "read on every app start" --> D["📺 Jay TV<br/>on the TV"]
-    E["🧱 You change code,<br/>name or images"] --> F["⚙️ GitHub Action<br/>builds + signs APK"]
-    F --> G[("📦 Releases<br/>Jay-TV.apk")]
-    G -- "update offered on app start" --> D
+    A["links.txt<br/>or Run-workflow form"] -->|GitHub Action| B["channels.json<br/>your allow-list"]
+    B -->|read at app start| C["📺 Jay TV<br/>Songs · Scenes · Channels"]
+    D["Code, name or image change"] -->|GitHub Action| E["Signed Jay-TV.apk<br/>in Releases"]
+    E -->|in-app update| C
 ```
 
-Two separate paths:
+There are two kinds of change, and they behave differently:
 
-1. **Content** (what is shown) → `links.txt` / `channels.json` → live on the TV after an app restart. **No new APK.**
-2. **App** (code, name, icon) → push to GitHub → new APK → the TV offers the update → press **Install**.
-
----
-
-## ✅ What is already built
-
-- [x] Fork of SmartTube trimmed to channels, songs and scenes only
-- [x] Search removed everywhere (text, voice, global search, deep links); long-press menus disabled
-- [x] Playback allow-list (channel ID or video ID), checked before and after the video loads
-- [x] Songs and Scenes sections that loop inside their own list
-- [x] Lists live in `channels.json`; cached on the TV for offline use; bundled copy as last fallback
-- [x] `links.txt` → `channels.json` automation (**adds** to the list, never overwrites it)
-- [x] "Run workflow" form with a dropdown: **song / scene / channel**
-- [x] Branding folder (name, icon, banner, in-app logo for every colour theme)
-- [x] GitHub Actions build with your own signing key and automatic Releases
-- [x] In-app update from your Releases
-- [x] Built on SmartTube's no-analytics (F-Droid) flavor, app id `app.kidtube.tv`
-
----
-
-## 🚀 Setup (one time)
-
-**You need on your PC:** Git, JDK 17, [GitHub CLI](https://cli.github.com) (`gh auth login`), Android platform-tools (`adb`).
-Python is only needed for local builds; GitHub has its own.
-
-1. **Fork** [SmartTube](https://github.com/yuliskov/SmartTube) and clone your fork with sub-projects:
-   `git clone --recurse-submodules https://github.com/<you>/<repo>.git`
-2. **Apply the Jay TV changes** (copy the project files over your clone, then commit).
-3. **Create your signing key** (one command, creates the 4 GitHub secrets for you):
-   - Windows: `powershell -ExecutionPolicy Bypass -File scripts\setup-signing.ps1`
-   - Mac/Linux: `bash scripts/setup-signing.sh`
-
-   > ⚠️ **Back up `kidtube.jks` and `kidtube-passwords.txt`** (cloud drive / pen drive).
-   > Lose them and you can never update the installed app: you would have to uninstall and reinstall.
-   > They are git-ignored and never uploaded.
-4. **Push.** In the **[Actions](../../actions)** tab "Build Jay TV APK" runs (10–20 min the first time).
-   When it is green, **[Releases](../../releases)** has `Jay-TV.apk`.
-5. **Prepare the TV:** Settings → Device Preferences → About → click **Build** 7 times → Developer options → turn on **USB debugging**.
-   Note the TV's IP (Settings → Network). PC and TV on the same Wi-Fi.
-6. **Install once:** `scripts\install-to-tv.ps1 -TvIp <TV_IP>` (Windows) or `bash scripts/install-to-tv.sh <TV_IP>`.
-7. **Lock settings:** in the app open Settings → General → **Protect all settings with password** and set a PIN. Do this straight away.
-
-After that you never need a cable again; updates arrive inside the app.
-
----
-
-## 📚 Managing what is shown
-
-### `channels.json` — the list the TV reads
-
-```json
-{
-  "version": 1,
-  "channels": [ { "name": "Some Channel", "id": "UCxxxxxxxxxxxxxxxxxxxxxx" } ],
-  "songs":    [ { "title": "A song",  "id": "XXXXXXXXXXX" } ],
-  "scenes":   [ { "title": "A scene", "id": "YYYYYYYYYYY" } ]
-}
-```
-
-| Section | `id` is | Shows as |
+| You change | What happens | Reinstall the app? |
 |---|---|---|
-| `channels` | channel ID, starts with `UC`, 24 characters | one sidebar entry per channel (its uploads) |
-| `songs` | video ID, 11 characters (after `v=` in a video link) | the **Songs** row, plays in order, loops |
-| `scenes` | video ID, 11 characters | the **Scenes** row, plays in order, loops |
+| `channels.json` or `links.txt` (the list) | The TV reads the list from GitHub at every app start | **No** |
+| App name, icon, banner, logo, or Java code | GitHub Actions builds and signs a new APK and publishes a Release | **Update in the app** (it offers it) |
 
-- Rows with placeholder or malformed IDs are ignored. The `name` key works instead of `title` too.
-- If the file is invalid JSON (a missing comma, for example), the TV keeps using the **last good copy**.
-- GitHub caches the raw file for about 5 minutes; after that, restart the app to see changes.
-- You can edit this file by hand at any time. Nothing overwrites it.
+## 📥 Download
 
-### `links.txt` — paste links, IDs are looked up for you
+1. Open the [**latest release**](https://github.com/barigalasunil/Jay-YT-TV/releases/latest) and download **`Jay-TV.apk`**.
+2. Put it on your Android TV (USB stick, `adb install`, or a file-manager app).
+3. Open **Jay TV**. Later updates are offered inside the app.
 
-Put **links**, not IDs. A GitHub Action finds the IDs and titles and **adds** them to `channels.json`.
+## 📺 What is on the list right now
 
-**Where a link goes:** a header line, and everything below it goes there.
+This table is generated from [`channels.json`](channels.json) by a GitHub Action. Do not edit it by hand.
+
+<!-- CHANNELS:START -->
+_The channel table will appear here after the next run of the "readme-table" workflow._
+<!-- CHANNELS:END -->
+
+**Want to add a channel?** Please [suggest one](https://github.com/barigalasunil/Jay-YT-TV/issues/new/choose). Only genuinely kid-friendly channels will be added to this shared list, and anything that isn't gets kept far away from our kids.
+
+## 🚀 Make your own (quick start)
+
+> **Fork this repo, not SmartTube.** Everything here (the Actions, scripts and branding) lives in this repository.
+
+1. **Fork** this repo to your GitHub account.
+2. In `AllowList.java`, change the GitHub repo name (`barigalasunil/Jay-YT-TV`) to yours so the TV reads **your** `channels.json`.
+3. Replace the contents of `channels.json` with your own list (or start empty and use `links.txt`).
+4. Create a signing key with `scripts\setup-signing.ps1` (needs the GitHub CLI `gh`). **Back up the keystore and never commit it.**
+5. Run the **build** workflow in the Actions tab. A signed APK appears under Releases.
+6. Install the APK on your TV.
+
+## ➕ Managing the list
+
+Three ways, all ending up in `channels.json`:
+
+**1. Paste links into `links.txt`** and push. A GitHub Action looks the links up and merges them in.
 
 ```text
 [songs]
 https://www.youtube.com/watch?v=XXXXXXXXXXX
+Baby shark | https://www.youtube.com/watch?v=YYYYYYYYYYY
 
 [scenes]
-https://youtu.be/YYYYYYYYYYY
-Beach day | https://youtu.be/ZZZZZZZZZZZ
+https://www.youtube.com/watch?v=ZZZZZZZZZZZ
 
 [channels]
-https://www.youtube.com/@SomeChannel
-https://www.youtube.com/channel/UCxxxxxxxxxxxxxxxxxxxxxx
+https://www.youtube.com/@SomeKidFriendlyChannel
 ```
 
-**Or choose on each line with a prefix** (wins over the header above it):
-`song: <link>` · `scene: <link>` · `channel: <link>`
-**Custom name:** `scene: Beach day | <link>`
-**No header, no prefix:** a video link becomes a song, anything else becomes a channel.
+- Headers: `[songs]`, `[scenes]`, `[channels]`.
+- Per-line prefixes also work: `song:`, `scene:`, `channel:`.
+- A custom name goes before a pipe: `Name | link`.
+- Lines starting with `#` are notes.
 
-How it behaves:
+**2. Use the form.** Go to **Actions → Update channels → Run workflow**, pick song / scene / channel, paste the link and (optionally) a name.
 
-| Rule | Detail |
-|---|---|
-| ➕ Adds only | Everything already in `channels.json` is kept. New items go **on top** of their list (newest first). Prefer them at the bottom? Set `NEWEST_FIRST = False` in `scripts/links_to_json.py` |
-| ♻️ No duplicates | A link already added is skipped. Adding a custom name to an existing link renames it |
-| 🗑️ Removing | Delete the entry in `channels.json` (deleting the line in `links.txt` does nothing) |
-| ❌ Wrong place | A channel link under `[songs]` (or a video link under `[channels]`) is skipped with a clear reason in the Action's summary |
-| 🛟 Safe | If nothing can be resolved, `channels.json` is left untouched |
+**3. Edit `channels.json` directly** on github.com.
 
-### Three ways to add things
+How merging behaves:
 
-1. **Edit `links.txt` on github.com** (works in a phone browser or the GitHub app) and commit.
-2. **Run workflow form:** [Actions](../../actions) → **Update channels from links** → **Run workflow** → pick **song / scene / channel**, paste the link, optional name.
-3. **Edit `channels.json` directly** if you already have the IDs.
+- New items are **added on top**; existing rows are never overwritten. (Change `NEWEST_FIRST` in `scripts/links_to_json.py` to put them at the bottom.)
+- If `channels.json` can't be read (broken JSON, odd encoding), the script **stops and leaves it untouched**.
+- Placeholder lines like `PUT_..._HERE` are dropped. **Shorts links are refused.**
 
-You never need to `git pull` for any of this. The Action commits to GitHub and the TV reads it from there.
-(Only if you also edit files on your PC: run `git pull --rebase --autostash` before your next `git push`.)
+## 🎨 Customising
 
----
-
-## 🎛️ What you can change
-
-| I want to change… | Where | Rebuild + TV update? |
+| What | Where | Needs a rebuild? |
 |---|---|---|
-| Channels, songs, scenes | `links.txt` or `channels.json` | **No** (restart the app) |
-| App name (also names the APK: `Jay TV` → `Jay-TV.apk`) | `branding/app_name.txt` | Yes |
-| App icon | `branding/icon.png` (square, 512 px or bigger) | Yes |
-| TV home-screen banner | `branding/banner.png` (16:9, 1280×720) | Yes |
-| In-app logo (top right) | `branding/logo.png` (optional; otherwise the icon is used) | Yes |
-| Colour theme | In the app: Settings → *Color scheme* (Teal, Dark Grey, Red, Dark Blue, OLED variants). All are dark; there is no light theme | No |
-| Allow videos whose channel can't be determined up-front | `ALLOW_UNKNOWN_CHANNEL` in `AllowList.java` (`false` = stricter) | Yes |
-| Turn the whole lockdown off (back to a full SmartTube) | `LOCKDOWN` in `AllowList.java` | Yes |
-| Section names / icons ("Songs", "Scenes") | `initAllowListSections()` in `BrowsePresenter.java` | Yes |
+| App name (also names the APK) | `branding/app_name.txt` | Yes, automatic via Actions |
+| App icon | `branding/icon.png` | Yes |
+| TV home-screen banner | `branding/banner.png` | Yes |
+| In-app logo | `branding/logo.png` | Yes |
+| Channels, songs, scenes | `channels.json` / `links.txt` | **No** |
+| Lock-down switches | `LOCKDOWN`, `ALLOW_UNKNOWN_CHANNEL` in `AllowList.java` | Yes |
 
-Images only need to be dropped into `branding/` (upload on github.com, same file name). `scripts/apply_branding.py` resizes them and puts them in the right places during the build; you never type paths.
+Ready-made Jay TV artwork is in [`docs/assets/app`](docs/assets/app): `icon-512.png` and `banner-1280x720.png`. To use it, copy them over `branding/icon.png` and `branding/banner.png` and push.
 
-> 💡 The launcher name and icons are baked into the APK, so they change only through an update. The TV offers it automatically after the build finishes. The release file is named after `branding/app_name.txt` (spaces become dashes).
+**Themes:** the app uses SmartTube's dark colour schemes. There is no light theme, which suits a TV in a dim room.
 
-**Please don't change** these, or updates and installs will break:
-`app.kidtube.tv` (the app id), the signing key / secrets, and the manifest name `kidtube.json` (already-installed apps look for it).
+## 🧑 Not only for kids
 
----
+Jay TV is just as useful for grown-ups who follow a few YouTube channels and want **those and nothing else**. Some ideas:
 
-## 🌗 Dark / light theme
+- 📚 Study and lecture channels, with no distractions before an exam
+- 🎙️ A favourite podcast or talk channel on the big screen
+- 🍳 Cooking, 🧘 yoga or 🏋️ workout channels
+- 🙏 Devotional music and bhajans for the family
+- 👵 A simple "just these channels" TV for grandparents
 
-Jay TV keeps SmartTube's built-in colour schemes: **Teal, Dark Grey, Red, Dark Blue** and **OLED** versions of them.
-All of them are dark, which is the right choice for a TV in a living room. A true *light* theme would mean restyling
-every screen, so it is not included. To change the look today: open the app → Settings → **Color scheme**.
-The small JAY logo in the top-right corner is shown in every scheme.
+Have another idea? [Share it](https://github.com/barigalasunil/Jay-YT-TV/issues/new/choose).
 
----
+## 🛟 Troubleshooting
 
-## 🔄 Updating the app
-
-1. Change code, `branding/…`, or run the **Build Jay TV APK** workflow manually from the Actions tab.
-2. Wait for the green tick; `Jay-TV.apk` appears under **[Releases](../../releases)**.
-3. Open Jay TV on the TV. It offers the update. Press **Install**.
-
-Changes to only `channels.json`, `links.txt` or `*.md` files **don't** trigger a build.
-
-To pull in SmartTube's own fixes (YouTube breaks third-party apps now and then):
-```bash
-git remote add upstream https://github.com/yuliskov/SmartTube.git
-git fetch upstream && git merge upstream/master
-```
-
----
-
-## 🛠️ Troubleshooting
-
-| Problem | Try |
+| Problem | Try this |
 |---|---|
-| New channel/song doesn't show | Wait ~5 min, restart the app. Check the **Update channels from links** run in Actions and its summary |
-| Action says a link failed | Open the run → *Summary*; it names the line and the reason. For a channel use the `youtube.com/channel/UC…` link |
-| Song/scene won't play | Some videos (e.g. certain official music videos) can't be played by third-party apps; try another upload |
-| Build is red | Open the failed step, copy the red lines, fix or ask your coding agent |
-| `git push` rejected | `git pull --rebase --autostash`, then `git push` |
-| Old icon/name after an update | Restart the TV |
-| `adb` can't connect | Same Wi-Fi? USB debugging on? Accept the prompt on the TV; re-run `adb connect <ip>:5555` |
+| New links don't show on the TV | Fully close and reopen the app (the list is read at start). Check the Action run succeeded. |
+| An Action run says "could not read channels.json" | The file isn't valid JSON. Restore it from git history; the script deliberately left it alone. |
+| `git push` is rejected | The Action committed first. Run `git pull --rebase --autostash`, then push again. |
+| A Short appears | Please report it with the video link. |
 
----
+## 🔒 Safety notes
 
-## 🔐 Safety notes
-
-- Set the **settings password** (step 7 above), or a child can open Settings and change things.
-- Build and sign your **own** APK from this source; never install SmartTube APKs from random websites.
-  (SmartTube's author has published a notice that some of *his* past releases may have been affected by malware on his machine.
-  Your builds come from source on GitHub's servers, signed with your own key.)
-- Videos opened from outside the app (casting, deep links) have no channel until YouTube reports it, so they start and are then closed. Set `ALLOW_UNKNOWN_CHANNEL = false` to block them up front.
-- Third-party YouTube clients go against YouTube's terms. This is meant for private, personal, home use.
-
----
+- Jay TV is built from the open-source SmartTube code, and **you build it yourself** in your own GitHub Actions, so you can read every change.
+- **Never commit** `*.jks`, `keystore.properties` or `kidtube-passwords.txt`. They are in `.gitignore`. Back up your keystore: without it you cannot publish updates that install over the old app.
+- Jay TV is not a replacement for supervision. It narrows what is shown; it can't judge every video on an allowed channel.
 
 ## 🗂️ Project layout
 
 ```text
-channels.json                 the live list the TV reads
-links.txt                     paste links here (how-to is written as # comments at the top of the file)
-branding/                     app_name.txt, icon.png, banner.png, logo.png
-scripts/
-  links_to_json.py            links.txt -> channels.json (merge)
-  apply_branding.py           resizes images + writes the app name before each build
-  setup-signing.(ps1|sh)      one-time signing key + GitHub secrets
-  install-to-tv.(ps1|sh)      first install over the network (adb)
-.github/workflows/
-  build.yml                   builds the signed APK and publishes the Release
-  update-channels.yml         turns links into channels.json (push on links.txt or Run-workflow form)
-common/…/AllowList.java       the allow-list brain (parsing, caching, checks)
+branding/            app name, icon, banner, logo
+channels.json        the allow-list (read by the TV)
+links.txt            paste links here (header notes inside)
+scripts/             links_to_json.py, update_readme_table.py, apply_branding.py, signing helpers
+.github/workflows/   build, update-channels, readme-table
+.github/ISSUE_TEMPLATE/   "suggest content" form
+docs/                landing page + logo, loader and social images
+smarttubetv/ ...     SmartTube sources (modified)
 ```
 
----
+## 🧱 Built with
 
-## 📄 License
+| | |
+|---|---|
+| [SmartTube](https://github.com/yuliskov/SmartTube) | The Android TV YouTube client this app is forked from |
+| Java, Gradle, Android Leanback | The app itself |
+| GitHub Actions and Releases | Building, signing, publishing and in-app updates |
+| Python + Pillow | Link processing, README table, branding |
+| YouTube oEmbed | Looking up titles for pasted links |
+| Claude (AI assistant) | Helped write and review the code and docs |
 
-MIT, same as SmartTube. See [LICENSE](LICENSE).
+## 🙏 Credits
+
+Huge thanks to **[Yuriy Liskov (@yuliskov)](https://github.com/yuliskov)** and the SmartTube contributors. Jay TV is a modified fork of [SmartTube](https://github.com/yuliskov/SmartTube) and would not exist without their work. This is an independent project, **not affiliated with YouTube, Google or the SmartTube authors**. Please support the original project too.
+
+## 📄 Licence
+
+[MIT](LICENSE), the same as SmartTube. The original copyright notice is kept.
+
+<div align="center"><sub>Made with ❤️ for little viewers.</sub></div>

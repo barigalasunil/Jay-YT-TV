@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="600" viewBox="0 0 512 600" role="img" ><title>Jay TV is loading</title><defs>
+    <linearGradient id="obg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12306B"/><stop offset="1" stop-color="#0B1F3A"/>
+    </linearGradient>
+    <radialGradient id="ohalo" cx="0.22" cy="0.12" r="0.75">
+      <stop offset="0" stop-color="#38BDF8" stop-opacity="0.45"/><stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="oscr" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7DD3FC"/><stop offset="1" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <clipPath id="oclip"><rect width="512" height="512" rx="116"/></clipPath>
+    <clipPath id="oscrclip"><rect x="124" y="204" width="264" height="178" rx="34"/></clipPath></defs><style>
+  .bob{animation:bob 2.4s ease-in-out infinite}
+  .antl{transform-box:fill-box;transform-origin:100% 100%;animation:wigl 2.4s ease-in-out infinite}
+  .antr{transform-box:fill-box;transform-origin:0% 100%;animation:wigr 2.4s ease-in-out infinite}
+  .play{transform-box:fill-box;transform-origin:center;animation:pulse 1.2s ease-in-out infinite}
+  .glow{animation:glow 2.4s ease-in-out infinite}
+  .spark{transform-box:fill-box;transform-origin:center;animation:twinkle 2.4s ease-in-out infinite}
+  .spark2{animation-delay:-1.2s}
+  .d{transform-box:fill-box;transform-origin:center;animation:hop 1.2s ease-in-out infinite}
+  .d2{animation-delay:-1.04s}.d3{animation-delay:-.88s}
+  .tile{animation:float 2.4s ease-in-out infinite}
+  .t2{animation-delay:-.8s}.t3{animation-delay:-1.6s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  @keyframes wigl{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(4deg)}}
+  @keyframes wigr{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-4deg)}}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+  @keyframes glow{0%,100%{opacity:.18}50%{opacity:.42}}
+  @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+  @keyframes hop{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-16px)}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><g><g clip-path="url(#oclip)"><rect width="512" height="512" fill="url(#obg)"/><rect width="512" height="512" fill="url(#ohalo)"/></g><rect x="2.5" y="2.5" width="507" height="507" rx="113.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="5"/>
+    <g class="bob">
+      <g class="antl"><path d="M256 176 L192 96" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round" fill="none"/>
+        <circle cx="190" cy="92" r="17" fill="#FFD21F"/></g>
+      <g class="antr"><path d="M256 176 L320 96" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round" fill="none"/>
+        <circle cx="322" cy="92" r="17" fill="#FFD21F"/></g>
+      <rect x="150" y="394" width="46" height="30" rx="12" fill="#BAE6FD"/>
+      <rect x="316" y="394" width="46" height="30" rx="12" fill="#BAE6FD"/>
+      <rect x="96" y="172" width="320" height="236" rx="56" fill="#FFFFFF"/>
+      <rect x="124" y="204" width="264" height="178" rx="34" fill="url(#oscr)"/>
+      <g clip-path="url(#oscrclip)">
+        <ellipse cx="190" cy="232" rx="120" ry="52" fill="#FFFFFF" class="glow" opacity="0.2"/>
+      </g>
+      <g class="play">
+        <path d="M236 250 L236 336 L312 293 Z" fill="#FFD21F" stroke="#FFD21F" stroke-width="22" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <g class="spark"><path class="" d="M426,70 Q431.72,90.28 452,96 Q431.72,101.72 426,122 Q420.28,101.72 400,96 Q420.28,90.28 426,70Z" fill="#FFD21F"/></g>
+    <g class="spark spark2"><path class="" d="M84,403 Q87.74,416.26 101,420 Q87.74,423.74 84,437 Q80.26,423.74 67,420 Q80.26,416.26 84,403Z" fill="#FFD21F"/></g></g><circle class="d" cx="206" cy="566" r="15" fill="#FFD21F"/><circle class="d d2" cx="256" cy="566" r="15" fill="#38BDF8"/><circle class="d d3" cx="306" cy="566" r="15" fill="#FF6B6B"/></svg>
